@@ -36,3 +36,12 @@ coverage/
 
 # Service worker build artifacts
 dev-dist/
+
+# Flutter / Dart — this repo is Vite + React only; ignore accidental local artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.metadata
+**/ios/.symlinks/
+**/ios/Flutter/.last_build_id

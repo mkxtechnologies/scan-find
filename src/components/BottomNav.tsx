@@ -6,15 +6,26 @@ import {
   Search,
   User,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-const ITEMS = [
+type BottomNavItem = {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  /** Match index route only (React Router NavLink `end`) */
+  end?: boolean;
+  /** Accent style for central action */
+  primary?: boolean;
+};
+
+const ITEMS: BottomNavItem[] = [
   { to: "/", label: "Home", icon: HomeIcon, end: true },
   { to: "/containers", label: "Bakken", icon: Boxes },
   { to: "/qr-scan", label: "Scan", icon: ScanLine, primary: true },
   { to: "/search", label: "Zoek", icon: Search },
   { to: "/account", label: "Account", icon: User },
-] as const;
+];
 
 export function BottomNav() {
   const location = useLocation();
@@ -35,7 +46,7 @@ export function BottomNav() {
             <li key={item.to} className="flex items-center justify-center">
               <NavLink
                 to={item.to}
-                end={item.end}
+                end={Boolean(item.end)}
                 className={cn(
                   "flex h-14 w-full flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-extrabold transition",
                   item.primary
