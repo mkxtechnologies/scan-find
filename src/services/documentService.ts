@@ -1,3 +1,7 @@
+/**
+ * Document files in Supabase Storage. `uploadDocument` is ready for when the
+ * Storage bucket + RLS policies are configured; the UI upload flow is parked until then.
+ */
 import { supabase } from "@/lib/supabase";
 import { fail, ok, type DbResult } from "@/lib/dbResult";
 import type { DocumentRow } from "@/types/database";

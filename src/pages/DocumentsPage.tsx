@@ -1,13 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { FileText, Plus, Trash2 } from "lucide-react";
+import { FileText, Trash2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { Sheet } from "@/components/ui/Sheet";
+import { PageHeading } from "@/components/PageHeading";
 import { EmptyState } from "@/components/ui/EmptyState";
-import {
-  archiveDocument,
-  listDocuments,
-  uploadDocument,
-} from "@/services/documentService";
+import { archiveDocument, listDocuments } from "@/services/documentService";
 import type { DocumentRow } from "@/types/database";
 
 export function DocumentsPage() {
@@ -15,10 +11,6 @@ export function DocumentsPage() {
   const [rows, setRows] = useState<DocumentRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [title, setTitle] = useState("");
-  const [file, setFile] = useState<File | null>(null);
-  const [uploading, setUploading] = useState(false);
 
   const reload = useCallback(async () => {
     if (!user) return;
@@ -37,22 +29,6 @@ export function DocumentsPage() {
   useEffect(() => {
     void reload();
   }, [reload]);
-
-  async function onUpload(e: React.FormEvent) {
-    e.preventDefault();
-    if (!user || !file) return;
-    setUploading(true);
-    const res = await uploadDocument(user.id, file, title || file.name);
-    setUploading(false);
-    if (!res.ok) {
-      setError(res.message);
-      return;
-    }
-    setSheetOpen(false);
-    setTitle("");
-    setFile(null);
-    void reload();
-  }
 
   async function onArchive(doc: DocumentRow) {
     if (!user) return;
@@ -74,26 +50,28 @@ export function DocumentsPage() {
   }
 
   return (
-    <div className="space-y-4 animate-fade-in">
-      <div className="flex items-center justify-between gap-2">
-        <h1 className="text-lg font-black text-ink">Documenten</h1>
-        <button
-          type="button"
-          onClick={() => setSheetOpen(true)}
-          className="sv-btn-secondary inline-flex h-10 items-center gap-1.5 px-3 text-sm"
-        >
-          <Plus size={18} />
-          Upload
-        </button>
-      </div>
+    <div className="space-y-5 animate-fade-in">
+      <PageHeading
+        title="Documenten"
+        subtitle="Bonnetjes, handleidingen en andere bestanden die bij je spullen horen."
+      />
 
-      <p className="text-xs text-ink-muted">
-        Bestanden gaan naar Supabase Storage (bucket:{" "}
-        <span className="font-mono">
-          {import.meta.env.VITE_SUPABASE_DOCUMENTS_BUCKET ?? "documents"}
-        </span>
-        ). Zorg dat deze bucket bestaat en policies kloppen.
-      </p>
+      <div className="sv-info-panel space-y-2">
+        <p>
+          <strong>Upload (later): bestanden in de cloud</strong>
+        </p>
+        <p>
+          In Supabase zit <strong>Storage</strong>: dat is een plek om bestanden
+          (PDF, foto, …) op te slaan, los van je gewone databasetabellen. Een{" "}
+          <strong>bucket</strong> is daar een soort map met eigen{" "}
+          <strong>toegangsregels</strong> (wie mag uploaden, lezen of verwijderen).
+        </p>
+        <p>
+          Zodra we die bucket en policies voor je project hebben ingericht,
+          komt hier een uploadknop. Tot die tijd kun je wél documenten in de
+          lijst zien die al een bestandslink hebben — zonder nieuwe uploads.
+        </p>
+      </div>
 
       {error ? (
         <div
@@ -108,21 +86,15 @@ export function DocumentsPage() {
         <EmptyState
           icon={FileText}
           title="Nog geen documenten"
-          description="Upload bonnetjes, handleidingen of andere bestanden."
-          action={
-            <button
-              type="button"
-              onClick={() => setSheetOpen(true)}
-              className="sv-btn-primary inline-flex"
-            >
-              Bestand uploaden
-            </button>
-          }
+          description="Zodra er rijen met een bestandslink in je database staan, verschijnen ze hier. Bestanden uploaden schakelen we later in via Supabase Storage."
         />
       ) : (
         <ul className="space-y-2">
           {rows.map((doc) => (
-            <li key={doc.id} className="sv-card flex items-start justify-between gap-2 p-4">
+            <li
+              key={doc.id}
+              className="sv-card flex items-start justify-between gap-2 p-4"
+            >
               <div className="min-w-0">
                 <p className="font-extrabold text-ink">{doc.title}</p>
                 <p className="text-xs text-ink-muted">
@@ -137,12 +109,14 @@ export function DocumentsPage() {
                   >
                     Open bestand
                   </a>
-                ) : null}
+                ) : (
+                  <p className="mt-2 text-xs text-ink-muted">Nog geen bestand gekoppeld</p>
+                )}
               </div>
               <button
                 type="button"
                 onClick={() => void onArchive(doc)}
-                className="shrink-0 text-red-700"
+                className="shrink-0 rounded-lg p-2 text-red-700 hover:bg-red-50"
                 aria-label="Archiveren"
               >
                 <Trash2 size={18} />
@@ -151,42 +125,6 @@ export function DocumentsPage() {
           ))}
         </ul>
       )}
-
-      <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Upload" fullHeight>
-        <form onSubmit={onUpload} className="space-y-4 pb-6">
-          <div>
-            <label className="sv-label" htmlFor="du-title">
-              Titel
-            </label>
-            <input
-              id="du-title"
-              className="sv-input"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Optioneel — standaard bestandsnaam"
-            />
-          </div>
-          <div>
-            <label className="sv-label" htmlFor="du-file">
-              Bestand *
-            </label>
-            <input
-              id="du-file"
-              type="file"
-              className="sv-input py-2 text-sm"
-              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={uploading || !file}
-            className="sv-btn-primary w-full"
-          >
-            {uploading ? "Uploaden…" : "Uploaden"}
-          </button>
-        </form>
-      </Sheet>
     </div>
   );
 }

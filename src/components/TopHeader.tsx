@@ -29,7 +29,7 @@ export function TopHeader() {
 
   return (
     <header
-      className="sticky top-0 z-30 flex items-center gap-2 border-b border-ink-outlineSoft/55 bg-surface-lowest/95 px-3 backdrop-blur"
+      className="sticky top-0 z-30 flex items-center gap-2 border-b border-ink-outlineSoft/60 bg-surface-lowest/90 px-3 shadow-sm backdrop-blur-md supports-[backdrop-filter]:bg-surface-lowest/80"
       style={{ paddingTop: "calc(env(safe-area-inset-top) + 8px)", paddingBottom: 8 }}
     >
       {canBack ? (

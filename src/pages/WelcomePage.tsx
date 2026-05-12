@@ -22,7 +22,7 @@ export function WelcomePage() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-primary to-brand-primaryContainer p-5 text-white shadow-card">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-primary to-brand-primaryContainer p-5 text-white shadow-card ring-1 ring-white/15">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-25"

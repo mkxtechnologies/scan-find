@@ -31,7 +31,7 @@ export function BottomNav() {
   const location = useLocation();
   return (
     <nav
-      className="sticky bottom-0 z-30 border-t border-ink-outlineSoft/55 bg-surface-lowest/95 backdrop-blur"
+      className="sticky bottom-0 z-30 border-t border-ink-outlineSoft/60 bg-surface-lowest/90 backdrop-blur-md supports-[backdrop-filter]:bg-surface-lowest/85"
       style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}
     >
       <ul className="mx-auto grid max-w-[560px] grid-cols-5 px-2 py-1.5">

@@ -14,6 +14,11 @@ body,
   height: 100%;
 }
 
+::selection {
+  background-color: rgba(0, 48, 115, 0.18);
+  color: #191c1e;
+}
+
 body {
   @apply bg-surface text-ink antialiased;
   font-family:
@@ -63,5 +68,12 @@ body {
   }
   .sv-pill {
     @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-extrabold;
+  }
+  /** Muted info panel (e.g. “later” uitleg) — aligned with Flutter helper cards */
+  .sv-info-panel {
+    @apply rounded-2xl border border-brand-primary/20 bg-brand-primary/[0.06] px-4 py-3.5 text-sm leading-relaxed text-ink;
+  }
+  .sv-info-panel strong {
+    @apply font-extrabold text-ink;
   }
 }

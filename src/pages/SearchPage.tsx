@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Boxes, Search as SearchIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { PageHeading } from "@/components/PageHeading";
 import { searchItemsAndContainers } from "@/services/searchService";
 import type { ContainerRow, ItemRow } from "@/types/database";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -52,10 +53,15 @@ export function SearchPage() {
   const hasHits = items.length > 0 || containers.length > 0;
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <div className="space-y-5 animate-fade-in">
+      <PageHeading
+        title="Zoeken"
+        subtitle="Doorzoek je items en bakken op naam (minimaal 2 tekens)."
+      />
+
       <div>
         <label htmlFor="search-q" className="sv-label">
-          Zoek in items en bakken
+          Zoekterm
         </label>
         <div className="relative">
           <SearchIcon

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Plus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { PageHeading } from "@/components/PageHeading";
 import { Sheet } from "@/components/ui/Sheet";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
@@ -72,18 +73,21 @@ export function LocationsPage() {
   }
 
   return (
-    <div className="space-y-4 animate-fade-in">
-      <div className="flex items-center justify-between gap-2">
-        <h1 className="text-lg font-black text-ink">Locaties</h1>
-        <button
-          type="button"
-          onClick={() => setSheetOpen(true)}
-          className="sv-btn-secondary inline-flex h-10 items-center gap-1.5 px-3 text-sm"
-        >
-          <Plus size={18} />
-          Nieuw
-        </button>
-      </div>
+    <div className="space-y-5 animate-fade-in">
+      <PageHeading
+        title="Locaties"
+        subtitle="Thuis, schuur, kantoor — elke plek waar je bakken hebt staan."
+        actions={
+          <button
+            type="button"
+            onClick={() => setSheetOpen(true)}
+            className="sv-btn-secondary inline-flex h-10 items-center gap-1.5 px-3 text-sm"
+          >
+            <Plus size={18} />
+            Nieuw
+          </button>
+        }
+      />
 
       {error ? (
         <div

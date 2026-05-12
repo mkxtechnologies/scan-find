@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Boxes, Plus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { PageHeading } from "@/components/PageHeading";
 import { Sheet } from "@/components/ui/Sheet";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { listActiveLocations } from "@/services/locationService";
@@ -109,21 +110,24 @@ export function ContainersPage() {
   const filterLabel = locations.find((l) => l.id === filterLocationId)?.name;
 
   return (
-    <div className="space-y-4 animate-fade-in">
-      <div className="flex items-center justify-between gap-2">
-        <h1 className="text-lg font-black text-ink">Mijn bakken</h1>
-        <button
-          type="button"
-          onClick={() => {
-            setPickLocationId(filterLocationId ?? defaultPick);
-            setSheetOpen(true);
-          }}
-          className="sv-btn-secondary inline-flex h-10 items-center gap-1.5 px-3 text-sm"
-        >
-          <Plus size={18} />
-          Nieuw
-        </button>
-      </div>
+    <div className="space-y-5 animate-fade-in">
+      <PageHeading
+        title="Mijn bakken"
+        subtitle="Elke bak hoort bij een locatie en kan een eigen QR-code hebben."
+        actions={
+          <button
+            type="button"
+            onClick={() => {
+              setPickLocationId(filterLocationId ?? defaultPick);
+              setSheetOpen(true);
+            }}
+            className="sv-btn-secondary inline-flex h-10 items-center gap-1.5 px-3 text-sm"
+          >
+            <Plus size={18} />
+            Nieuw
+          </button>
+        }
+      />
 
       {filterLocationId ? (
         <div className="flex flex-wrap items-center gap-2">

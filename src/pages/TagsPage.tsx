@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Plus, Tag as TagIcon, Trash2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { PageHeading } from "@/components/PageHeading";
 import { Sheet } from "@/components/ui/Sheet";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { createTag, deleteTag, listTags } from "@/services/tagService";
@@ -70,18 +71,21 @@ export function TagsPage() {
   }
 
   return (
-    <div className="space-y-4 animate-fade-in">
-      <div className="flex items-center justify-between gap-2">
-        <h1 className="text-lg font-black text-ink">Tags</h1>
-        <button
-          type="button"
-          onClick={() => setSheetOpen(true)}
-          className="sv-btn-secondary inline-flex h-10 items-center gap-1.5 px-3 text-sm"
-        >
-          <Plus size={18} />
-          Nieuw
-        </button>
-      </div>
+    <div className="space-y-5 animate-fade-in">
+      <PageHeading
+        title="Tags"
+        subtitle="Groeperen en sneller filteren op items en bakken."
+        actions={
+          <button
+            type="button"
+            onClick={() => setSheetOpen(true)}
+            className="sv-btn-secondary inline-flex h-10 items-center gap-1.5 px-3 text-sm"
+          >
+            <Plus size={18} />
+            Nieuw
+          </button>
+        }
+      />
 
       {error ? (
         <div

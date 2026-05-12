@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Boxes, FileText, MapPin, Package, ScanLine, Tag, Zap } from "lucide-react";
+import { PageHeading } from "@/components/PageHeading";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { IconBadge } from "@/components/ui/IconBadge";
@@ -8,8 +9,8 @@ import { Progress } from "@/components/ui/Progress";
 import { Sheet } from "@/components/ui/Sheet";
 
 /**
- * Internal design preview to validate Scan & Vind design tokens & UI primitives.
- * Mounted under /design — handy for visual review during Fase 2.
+ * Design preview: tokens + primitives (Fase 2) + page layout patterns (Fase 6).
+ * Open onder /design tijdens visuele afstemming met het oude Flutter-thema.
  */
 export function DesignPreviewPage() {
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -20,10 +21,32 @@ export function DesignPreviewPage() {
         <p className="sv-section-label">Design preview</p>
         <h1 className="mt-1 text-xl font-black text-ink">UI primitives</h1>
         <p className="text-sm text-ink-muted">
-          Kleurtokens, typografie, knoppen en componenten die alle schermen
-          gaan delen.
+          Kleurtokens, typografie, knoppen en componenten — zelfde basis als de
+          Flutter <code className="rounded bg-surface-low px-1 font-mono text-xs">theme.dart</code>.
         </p>
       </header>
+
+      <section>
+        <p className="sv-section-label mb-2">Pagina-opbouw (Fase 6)</p>
+        <div className="space-y-3 rounded-2xl border border-ink-outlineSoft/55 bg-surface-low p-4">
+          <PageHeading
+            title="Voorbeeldpagina"
+            subtitle="Eén vaste titelregel + korte uitleg + acties rechts op breder scherm."
+            actions={
+              <button type="button" className="sv-btn-secondary h-10 px-3 text-sm">
+                Actie
+              </button>
+            }
+          />
+          <div className="sv-info-panel">
+            <p>
+              <strong>Info-paneel</strong> — gebruikt voor “later”-uitleg (zoals
+              Storage) zonder alarmrood; zachte primary-tint zoals helper-cards in
+              Material.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section>
         <p className="sv-section-label mb-2">Brand kleuren</p>
@@ -132,7 +155,7 @@ export function DesignPreviewPage() {
       <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Voorbeeld sheet">
         <p className="text-sm text-ink-muted">
           Sheets gebruiken we voor: nieuwe item toevoegen, QuickStash, document
-          scannen, locked feature uitleg en confirmaties.
+          metadata (upload volgt na Storage-setup) en confirmaties.
         </p>
         <div className="mt-4 flex gap-2">
           <button className="sv-btn-primary flex-1" onClick={() => setSheetOpen(false)}>OK</button>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Package, Zap } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { PageHeading } from "@/components/PageHeading";
 import { Sheet } from "@/components/ui/Sheet";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { getContainer, listContainers } from "@/services/containerService";
@@ -98,19 +99,21 @@ export function QuickStashPage() {
 
   return (
     <div className="space-y-5 animate-fade-in">
-      <section className="sv-card p-5">
-        <div className="flex items-start gap-3">
-          <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-secondaryContainer/55 text-brand-secondary">
-            <Zap size={22} />
-          </div>
-          <div>
-            <h1 className="text-xl font-black text-ink">QuickStash</h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              Snel items parkeren en later naar een vaste bak verplaatsen.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeading
+        title="QuickStash"
+        subtitle="Snel items parkeren en later naar een vaste bak verplaatsen — de bliksem-knop op een item stuurt hierheen."
+        actions={
+          qsId ? (
+            <Link
+              to={`/containers/${qsId}`}
+              className="sv-btn-outline inline-flex h-10 items-center gap-1.5 px-3 text-sm"
+            >
+              <Zap size={16} className="text-brand-secondary" />
+              Bak openen
+            </Link>
+          ) : null
+        }
+      />
 
       {planNote ? (
         <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">
@@ -120,15 +123,6 @@ export function QuickStashPage() {
 
       {error ? (
         <p className="text-sm font-semibold text-red-800">{error}</p>
-      ) : null}
-
-      {qsId ? (
-        <Link
-          to={`/containers/${qsId}`}
-          className="inline-flex text-sm font-bold text-brand-primary underline"
-        >
-          Bakdetails QuickStash
-        </Link>
       ) : null}
 
       {items.length === 0 ? (
