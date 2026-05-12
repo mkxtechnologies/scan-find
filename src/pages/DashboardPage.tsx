@@ -1,83 +1,43 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { MapPin, Boxes, Package } from "lucide-react";
+import { MapPin, Boxes, Package, FileText, Tag, Zap } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/lib/supabase";
+import { loadDashboardSummary } from "@/services/dashboardService";
 import type { ContainerRow } from "@/types/database";
-
-type Counts = {
-  locations: number;
-  containers: number;
-  items: number;
-};
 
 export function DashboardPage() {
   const { user } = useAuth();
-  const [counts, setCounts] = useState<Counts | null>(null);
+  const [counts, setCounts] = useState<{
+    locations: number;
+    containers: number;
+    items: number;
+  } | null>(null);
   const [recent, setRecent] = useState<ContainerRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!user) return;
-
     let cancelled = false;
-    const uid = user.id;
-
     void (async () => {
-      setError(null);
-      try {
-        const [loc, con, itm, recentRes] = await Promise.all([
-          supabase
-            .from("locations")
-            .select("id", { count: "exact", head: true })
-            .eq("owner_user_id", uid),
-          supabase
-            .from("containers")
-            .select("id", { count: "exact", head: true })
-            .eq("owner_user_id", uid)
-            .eq("is_archived", false),
-          supabase
-            .from("items")
-            .select("id", { count: "exact", head: true })
-            .eq("owner_user_id", uid),
-          supabase
-            .from("containers")
-            .select("*")
-            .eq("owner_user_id", uid)
-            .eq("is_archived", false)
-            .order("updated_at", { ascending: false })
-            .limit(5),
-        ]);
-
-        if (cancelled) return;
-
-        if (loc.error || con.error || itm.error) {
-          setError(
-            loc.error?.message ||
-              con.error?.message ||
-              itm.error?.message ||
-              "Kon geen overzicht laden.",
-          );
-          setCounts({ locations: 0, containers: 0, items: 0 });
-        } else {
-          setCounts({
-            locations: loc.count ?? 0,
-            containers: con.count ?? 0,
-            items: itm.count ?? 0,
-          });
-        }
-
-        if (recentRes.error) {
-          setRecent([]);
-        } else {
-          setRecent((recentRes.data ?? []) as ContainerRow[]);
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
+      setLoading(true);
+      const res = await loadDashboardSummary(user.id);
+      if (cancelled) return;
+      if (!res.ok) {
+        setError(res.message);
+        setCounts({ locations: 0, containers: 0, items: 0 });
+        setRecent([]);
+      } else {
+        setError(null);
+        setCounts({
+          locations: res.data.locationCount,
+          containers: res.data.containerCount,
+          items: res.data.itemCount,
+        });
+        setRecent(res.data.recentContainers);
       }
+      setLoading(false);
     })();
-
     return () => {
       cancelled = true;
     };
@@ -110,7 +70,7 @@ export function DashboardPage() {
         </div>
       ) : null}
 
-      <section className="grid grid-cols-3 gap-2">
+      <section className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         <StatCard
           icon={MapPin}
           label="Locaties"
@@ -128,6 +88,37 @@ export function DashboardPage() {
         />
       </section>
 
+      <section className="grid grid-cols-2 gap-2">
+        <Link
+          to="/quick-stash"
+          className="sv-card flex flex-col gap-2 p-4 transition hover:border-brand-secondary/50"
+        >
+          <Zap className="text-brand-secondary" size={22} />
+          <span className="text-sm font-extrabold text-ink">QuickStash</span>
+        </Link>
+        <Link
+          to="/documents"
+          className="sv-card flex flex-col gap-2 p-4 transition hover:border-brand-primary/35"
+        >
+          <FileText className="text-brand-primary" size={22} />
+          <span className="text-sm font-extrabold text-ink">Documenten</span>
+        </Link>
+        <Link
+          to="/tags"
+          className="sv-card flex flex-col gap-2 p-4 transition hover:border-brand-primary/35"
+        >
+          <Tag className="text-brand-primary" size={22} />
+          <span className="text-sm font-extrabold text-ink">Tags</span>
+        </Link>
+        <Link
+          to="/locations"
+          className="sv-card flex flex-col gap-2 p-4 transition hover:border-brand-primary/35"
+        >
+          <MapPin className="text-brand-primary" size={22} />
+          <span className="text-sm font-extrabold text-ink">Locaties</span>
+        </Link>
+      </section>
+
       <section>
         <div className="mb-2 flex items-center justify-between">
           <p className="sv-section-label">Recent bijgewerkt</p>
@@ -142,11 +133,15 @@ export function DashboardPage() {
           <p className="text-sm text-ink-muted">Laden…</p>
         ) : recent.length === 0 ? (
           <div className="sv-card p-4 text-sm text-ink-muted">
-            Nog geen bakken. Voeg straks een locatie en bak toe vanuit{" "}
+            Nog geen bakken. Voeg een{" "}
+            <Link to="/locations" className="font-bold text-brand-primary">
+              locatie
+            </Link>{" "}
+            en{" "}
             <Link to="/containers" className="font-bold text-brand-primary">
-              Mijn bakken
-            </Link>
-            .
+              bak
+            </Link>{" "}
+            toe.
           </div>
         ) : (
           <ul className="space-y-2">

@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
-import { Search as SearchIcon } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Boxes, Search as SearchIcon } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/lib/supabase";
-import type { ItemRow } from "@/types/database";
+import { searchItemsAndContainers } from "@/services/searchService";
+import type { ContainerRow, ItemRow } from "@/types/database";
 import { EmptyState } from "@/components/ui/EmptyState";
 
 export function SearchPage() {
   const { user } = useAuth();
   const [q, setQ] = useState("");
-  const [results, setResults] = useState<ItemRow[]>([]);
+  const [items, setItems] = useState<ItemRow[]>([]);
+  const [containers, setContainers] = useState<ContainerRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -16,7 +18,8 @@ export function SearchPage() {
     if (!user) return;
     const term = q.trim();
     if (term.length < 2) {
-      setResults([]);
+      setItems([]);
+      setContainers([]);
       setError(null);
       return;
     }
@@ -25,20 +28,16 @@ export function SearchPage() {
     const t = window.setTimeout(() => {
       void (async () => {
         setLoading(true);
-        const { data, error: qError } = await supabase
-          .from("items")
-          .select("*")
-          .eq("owner_user_id", user.id)
-          .ilike("name", `%${term}%`)
-          .order("name", { ascending: true })
-          .limit(50);
+        const res = await searchItemsAndContainers(user.id, term);
         if (cancelled) return;
-        if (qError) {
-          setError(qError.message);
-          setResults([]);
+        if (!res.ok) {
+          setError(res.message);
+          setItems([]);
+          setContainers([]);
         } else {
           setError(null);
-          setResults((data ?? []) as ItemRow[]);
+          setItems(res.data.items);
+          setContainers(res.data.containers);
         }
         setLoading(false);
       })();
@@ -50,11 +49,13 @@ export function SearchPage() {
     };
   }, [q, user]);
 
+  const hasHits = items.length > 0 || containers.length > 0;
+
   return (
     <div className="space-y-4 animate-fade-in">
       <div>
         <label htmlFor="search-q" className="sv-label">
-          Zoek op itemnaam
+          Zoek in items en bakken
         </label>
         <div className="relative">
           <SearchIcon
@@ -85,25 +86,50 @@ export function SearchPage() {
         <p className="text-sm text-ink-muted">Zoeken…</p>
       ) : null}
 
-      {!loading && q.trim().length >= 2 && results.length === 0 ? (
+      {!loading && q.trim().length >= 2 && !hasHits ? (
         <EmptyState
           icon={SearchIcon}
           title="Geen resultaten"
-          description="Probeer een andere zoekterm of controleer of items in je account staan."
+          description="Probeer een andere term of voeg data toe in je account."
         />
       ) : null}
 
-      {results.length > 0 ? (
-        <ul className="space-y-2">
-          {results.map((it) => (
-            <li key={it.id} className="sv-card px-4 py-3">
-              <p className="font-extrabold text-ink">{it.name}</p>
-              <p className="text-xs text-ink-muted">
-                Bak-ID: {it.container_id.slice(0, 8)}…
-              </p>
-            </li>
-          ))}
-        </ul>
+      {containers.length > 0 ? (
+        <section>
+          <p className="sv-section-label mb-2">Bakken</p>
+          <ul className="space-y-2">
+            {containers.map((c) => (
+              <li key={c.id}>
+                <Link
+                  to={`/containers/${c.id}`}
+                  className="sv-card flex items-center gap-2 px-4 py-3"
+                >
+                  <Boxes size={18} className="text-brand-primary" />
+                  <span className="font-extrabold text-ink">{c.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {items.length > 0 ? (
+        <section>
+          <p className="sv-section-label mb-2">Items</p>
+          <ul className="space-y-2">
+            {items.map((it) => (
+              <li key={it.id}>
+                <Link
+                  to={`/containers/${it.container_id}`}
+                  className="sv-card block px-4 py-3"
+                >
+                  <p className="font-extrabold text-ink">{it.name}</p>
+                  <p className="text-xs text-ink-muted">Tap om bij de bak te komen</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
     </div>
   );

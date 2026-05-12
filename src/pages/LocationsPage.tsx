@@ -1,42 +1,64 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { MapPin } from "lucide-react";
+import { MapPin, Plus } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/lib/supabase";
-import type { LocationRow } from "@/types/database";
+import { Sheet } from "@/components/ui/Sheet";
 import { EmptyState } from "@/components/ui/EmptyState";
+import {
+  createLocation,
+  listActiveLocations,
+} from "@/services/locationService";
+import type { LocationRow } from "@/types/database";
 
 export function LocationsPage() {
   const { user } = useAuth();
   const [rows, setRows] = useState<LocationRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [address, setAddress] = useState("");
+  const [description, setDescription] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const reload = useCallback(async () => {
+    if (!user) return;
+    setLoading(true);
+    const res = await listActiveLocations(user.id);
+    if (!res.ok) {
+      setError(res.message);
+      setRows([]);
+    } else {
+      setError(null);
+      setRows(res.data);
+    }
+    setLoading(false);
+  }, [user]);
 
   useEffect(() => {
+    void reload();
+  }, [reload]);
+
+  async function onCreate(e: React.FormEvent) {
+    e.preventDefault();
     if (!user) return;
-    let cancelled = false;
-    void (async () => {
-      setLoading(true);
-      const { data, error: qError } = await supabase
-        .from("locations")
-        .select("*")
-        .eq("owner_user_id", user.id)
-        .eq("is_active", true)
-        .order("name", { ascending: true });
-      if (cancelled) return;
-      if (qError) {
-        setError(qError.message);
-        setRows([]);
-      } else {
-        setError(null);
-        setRows((data ?? []) as LocationRow[]);
-      }
-      setLoading(false);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [user]);
+    setSaving(true);
+    const res = await createLocation(user.id, {
+      name,
+      address: address || null,
+      description: description || null,
+    });
+    setSaving(false);
+    if (!res.ok) {
+      setError(res.message);
+      return;
+    }
+    setSheetOpen(false);
+    setName("");
+    setAddress("");
+    setDescription("");
+    void reload();
+  }
 
   if (loading) {
     return (
@@ -49,43 +71,109 @@ export function LocationsPage() {
     );
   }
 
-  if (error) {
-    return (
-      <div
-        role="alert"
-        className="rounded-xl border border-red-200 bg-red-50 px-3 py-3 text-sm font-semibold text-red-900"
-      >
-        {error}
-      </div>
-    );
-  }
-
-  if (rows.length === 0) {
-    return (
-      <EmptyState
-        icon={MapPin}
-        title="Nog geen locaties"
-        description="Voeg locaties toe in Supabase of wacht op de volledige beheerflow in de app."
-      />
-    );
-  }
-
   return (
-    <ul className="space-y-2 animate-fade-in">
-      {rows.map((loc) => (
-        <li key={loc.id} className="sv-card p-4">
-          <p className="font-extrabold text-ink">{loc.name}</p>
-          {loc.address ? (
-            <p className="mt-1 text-sm text-ink-muted">{loc.address}</p>
-          ) : null}
-          <Link
-            to="/containers"
-            className="mt-3 inline-block text-xs font-bold text-brand-primary hover:underline"
-          >
-            Bekijk bakken
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-4 animate-fade-in">
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-lg font-black text-ink">Locaties</h1>
+        <button
+          type="button"
+          onClick={() => setSheetOpen(true)}
+          className="sv-btn-secondary inline-flex h-10 items-center gap-1.5 px-3 text-sm"
+        >
+          <Plus size={18} />
+          Nieuw
+        </button>
+      </div>
+
+      {error ? (
+        <div
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-900"
+        >
+          {error}
+        </div>
+      ) : null}
+
+      {rows.length === 0 ? (
+        <EmptyState
+          icon={MapPin}
+          title="Nog geen locaties"
+          description="Voeg je eerste locatie toe (bijv. thuis, schuur, kantoor)."
+          action={
+            <button
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              className="sv-btn-primary inline-flex"
+            >
+              Locatie toevoegen
+            </button>
+          }
+        />
+      ) : (
+        <ul className="space-y-2">
+          {rows.map((loc) => (
+            <li key={loc.id}>
+              <Link
+                to={`/locations/${loc.id}`}
+                className="sv-card block p-4 transition hover:border-brand-primary/35"
+              >
+                <p className="font-extrabold text-ink">{loc.name}</p>
+                {loc.address ? (
+                  <p className="mt-1 text-sm text-ink-muted">{loc.address}</p>
+                ) : null}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <Sheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        title="Nieuwe locatie"
+        fullHeight
+      >
+        <form onSubmit={onCreate} className="space-y-4 pb-6">
+          <div>
+            <label className="sv-label" htmlFor="nl-name">
+              Naam *
+            </label>
+            <input
+              id="nl-name"
+              className="sv-input"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              placeholder="Bijv. Thuis"
+            />
+          </div>
+          <div>
+            <label className="sv-label" htmlFor="nl-addr">
+              Adres
+            </label>
+            <input
+              id="nl-addr"
+              className="sv-input"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="sv-label" htmlFor="nl-desc">
+              Beschrijving
+            </label>
+            <textarea
+              id="nl-desc"
+              className="sv-input min-h-[88px]"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </div>
+          <button type="submit" disabled={saving} className="sv-btn-primary w-full">
+            {saving ? "Opslaan…" : "Locatie aanmaken"}
+          </button>
+        </form>
+      </Sheet>
+    </div>
   );
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ScanLine } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/lib/supabase";
+import { findContainerByQr } from "@/services/containerService";
 import type { ContainerRow } from "@/types/database";
 
 export function QrScanPage() {
@@ -22,21 +22,16 @@ export function QrScanPage() {
     if (!raw || !user) return;
     setBusy(true);
     try {
-      const { data, error: qError } = await supabase
-        .from("containers")
-        .select("*")
-        .eq("owner_user_id", user.id)
-        .eq("qr_code", raw)
-        .maybeSingle();
-      if (qError) {
-        setError(qError.message);
+      const res = await findContainerByQr(user.id, raw);
+      if (!res.ok) {
+        setError(res.message);
         return;
       }
-      if (!data) {
+      if (!res.data) {
         setNotFound(true);
         return;
       }
-      setFound(data as ContainerRow);
+      setFound(res.data);
     } finally {
       setBusy(false);
     }
@@ -52,8 +47,8 @@ export function QrScanPage() {
           <div>
             <h1 className="text-[15px] font-extrabold text-ink">QR-code</h1>
             <p className="mt-1 text-sm text-ink-muted">
-              Scan straks met de camera (volgende iteratie). Nu kun je de
-              QR-waarde plakken die op je bak staat om direct te openen.
+              Plak de QR-waarde van je bak om direct te openen. Camerascan volgt
+              in een latere iteratie.
             </p>
           </div>
         </div>

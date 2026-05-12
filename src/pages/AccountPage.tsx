@@ -1,12 +1,23 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { LogOut, Settings, User } from "lucide-react";
+import {
+  FileText,
+  LayoutDashboard,
+  LogOut,
+  Settings,
+  Shield,
+  Tag,
+  User,
+  Zap,
+} from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { isSuperAdminEmail } from "@/lib/adminAccess";
 
 export function AccountPage() {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  const showAdmin = isSuperAdminEmail(user?.email);
 
   async function onSignOut() {
     setBusy(true);
@@ -40,6 +51,42 @@ export function AccountPage() {
       <ul className="space-y-2">
         <li>
           <Link
+            to="/dashboard"
+            className="sv-card flex items-center gap-3 p-4 font-bold text-ink transition hover:border-brand-primary/35"
+          >
+            <LayoutDashboard size={20} className="text-brand-primary" />
+            Dashboard
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/quick-stash"
+            className="sv-card flex items-center gap-3 p-4 font-bold text-ink transition hover:border-brand-primary/35"
+          >
+            <Zap size={20} className="text-brand-secondary" />
+            QuickStash
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/documents"
+            className="sv-card flex items-center gap-3 p-4 font-bold text-ink transition hover:border-brand-primary/35"
+          >
+            <FileText size={20} className="text-brand-primary" />
+            Documenten
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/tags"
+            className="sv-card flex items-center gap-3 p-4 font-bold text-ink transition hover:border-brand-primary/35"
+          >
+            <Tag size={20} className="text-brand-primary" />
+            Tags
+          </Link>
+        </li>
+        <li>
+          <Link
             to="/account/settings"
             className="sv-card flex items-center gap-3 p-4 font-bold text-ink transition hover:border-brand-primary/35"
           >
@@ -47,6 +94,17 @@ export function AccountPage() {
             Instellingen
           </Link>
         </li>
+        {showAdmin ? (
+          <li>
+            <Link
+              to="/admin"
+              className="sv-card flex items-center gap-3 p-4 font-bold text-ink transition hover:border-brand-primary/35"
+            >
+              <Shield size={20} className="text-brand-primary" />
+              Admin
+            </Link>
+          </li>
+        ) : null}
       </ul>
 
       <button

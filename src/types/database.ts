@@ -147,52 +147,70 @@ export interface Database {
     Tables: {
       users: {
         Row: UserRow;
-        Insert: Partial<UserRow> & Pick<UserRow, "id" | "owner_user_id">;
-        Update: Partial<UserRow>;
+        Insert: Omit<UserRow, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+        };
+        Update: Partial<Omit<UserRow, "id" | "created_at" | "updated_at">>;
       };
       subscriptions: {
         Row: SubscriptionRow;
-        Insert: Partial<SubscriptionRow> &
-          Pick<SubscriptionRow, "owner_user_id">;
-        Update: Partial<SubscriptionRow>;
+        Insert: Omit<
+          SubscriptionRow,
+          "id" | "created_at" | "updated_at"
+        > & { id?: string };
+        Update: Partial<
+          Omit<SubscriptionRow, "id" | "created_at" | "updated_at">
+        >;
       };
       locations: {
         Row: LocationRow;
-        Insert: Partial<LocationRow> &
-          Pick<LocationRow, "owner_user_id" | "name">;
-        Update: Partial<LocationRow>;
+        Insert: Omit<LocationRow, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+        };
+        Update: Partial<
+          Omit<LocationRow, "id" | "created_at" | "updated_at">
+        >;
       };
       containers: {
         Row: ContainerRow;
-        Insert: Partial<ContainerRow> &
-          Pick<ContainerRow, "owner_user_id" | "name" | "location_id">;
-        Update: Partial<ContainerRow>;
+        Insert: Omit<ContainerRow, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+        };
+        Update: Partial<
+          Omit<ContainerRow, "id" | "created_at" | "updated_at">
+        >;
       };
       items: {
         Row: ItemRow;
-        Insert: Partial<ItemRow> &
-          Pick<
-            ItemRow,
-            "owner_user_id" | "name" | "container_id" | "location_id"
-          >;
-        Update: Partial<ItemRow>;
+        Insert: Omit<ItemRow, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+        };
+        Update: Partial<Omit<ItemRow, "id" | "created_at" | "updated_at">>;
       };
       documents: {
         Row: DocumentRow;
-        Insert: Partial<DocumentRow> &
-          Pick<DocumentRow, "owner_user_id" | "title">;
-        Update: Partial<DocumentRow>;
+        Insert: Omit<DocumentRow, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+        };
+        Update: Partial<
+          Omit<DocumentRow, "id" | "created_at" | "updated_at">
+        >;
       };
       tags: {
         Row: TagRow;
-        Insert: Partial<TagRow> & Pick<TagRow, "owner_user_id" | "name">;
-        Update: Partial<TagRow>;
+        Insert: Omit<TagRow, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+        };
+        Update: Partial<Omit<TagRow, "id" | "created_at" | "updated_at">>;
       };
       tag_links: {
         Row: TagLinkRow;
-        Insert: Partial<TagLinkRow> &
-          Pick<TagLinkRow, "owner_user_id" | "tag_id" | "entity_type" | "entity_id">;
-        Update: Partial<TagLinkRow>;
+        Insert: Omit<TagLinkRow, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+        };
+        Update: Partial<
+          Omit<TagLinkRow, "id" | "created_at" | "updated_at">
+        >;
       };
     };
     Views: Record<string, never>;
