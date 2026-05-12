@@ -10,16 +10,16 @@ import {
   Tag,
   Zap,
 } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 import { Pill } from "@/components/ui/Pill";
 
 /**
- * Welcome / landing page used as the Phase 2 design baseline.
- *
- * Renders the brand identity (logo, colors, typography), the mobile shell
- * (top header + bottom nav) and showcases the core building blocks so we can
- * validate the look-and-feel before wiring up Supabase auth in Phase 3-4.
+ * Welcome / landing — brand + feature overview.
+ * Logged-in users see a shortcut to the dashboard.
  */
 export function WelcomePage() {
+  const { user, loading } = useAuth();
+
   return (
     <div className="space-y-6 animate-fade-in">
       <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-primary to-brand-primaryContainer p-5 text-white shadow-card">
@@ -67,7 +67,7 @@ export function WelcomePage() {
       <section>
         <div className="mb-3 flex items-center justify-between">
           <p className="sv-section-label">Wat krijg je</p>
-          <Pill tone="secondary">Baseline · Fase 2</Pill>
+          <Pill tone="secondary">PWA · Supabase</Pill>
         </div>
         <ul className="grid grid-cols-2 gap-3">
           <FeatureTile icon={MapPin} label="Locaties" />
@@ -86,21 +86,36 @@ export function WelcomePage() {
           </div>
           <div className="flex-1">
             <h2 className="text-[15px] font-extrabold text-ink">
-              Volgende stap: inloggen
+              {loading
+                ? "Bezig met laden…"
+                : user
+                  ? "Ga verder waar je was"
+                  : "Aan de slag"}
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-              In de volgende fase voegen we de Supabase login, registratie en
-              dashboard toe. Tot zolang is dit de design-baseline waarop alles
-              wordt gebouwd.
+              {user
+                ? "Je bent ingelogd. Open je dashboard om je data te bekijken."
+                : "Log in of maak een account om je locaties, bakken en items te beheren."}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link to="/design" className="sv-btn-outline">
-                <ScanLine size={16} />
-                Design preview
-              </Link>
-              <Link to="/" className="sv-btn-ghost">
+              {user ? (
+                <Link to="/dashboard" className="sv-btn-primary">
+                  <ScanLine size={16} />
+                  Dashboard
+                </Link>
+              ) : (
+                <>
+                  <Link to="/login" className="sv-btn-primary">
+                    Inloggen
+                  </Link>
+                  <Link to="/register" className="sv-btn-outline">
+                    Registreren
+                  </Link>
+                </>
+              )}
+              <Link to="/design" className="sv-btn-ghost">
                 <Search size={16} />
-                Naar overzicht
+                Design preview
               </Link>
             </div>
           </div>

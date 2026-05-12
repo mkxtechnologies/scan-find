@@ -3,7 +3,7 @@ import { ArrowLeft, Search, User } from "lucide-react";
 
 const TITLE_BY_PATH: Array<{ match: RegExp; title: string }> = [
   { match: /^\/$/, title: "Scan & Vind" },
-  { match: /^\/dashboard/, title: "Scan & Vind" },
+  { match: /^\/dashboard/, title: "Dashboard" },
   { match: /^\/containers\/detail/, title: "Bak details" },
   { match: /^\/containers\/edit/, title: "Bak" },
   { match: /^\/containers/, title: "Mijn bakken" },
