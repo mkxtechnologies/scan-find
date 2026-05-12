@@ -989,16 +989,9 @@ class _RecentScannedSection extends StatelessWidget {
   }
 
   String? _itemImagePath(Item item) {
-    // Keep UI stable even without per-item images.
-    return switch (item.category?.toLowerCase()) {
-      'gereedschap' =>
-        'assets/images/plastic_storage_bin_tools_close_up_blue_1778406406829.jpg',
-      'elektronica' =>
-        'assets/images/coiled_cables_closeup_black_1778406407994.jpg',
-      'opslag' =>
-        'assets/images/attic_storage_bright_minimal_white_1778406406054.jpg',
-      _ => null,
-    };
+    // No per-item thumbnails yet; the list tile renders a category icon when
+    // imagePath is null. Real item images come from the items table later.
+    return null;
   }
 }
 
