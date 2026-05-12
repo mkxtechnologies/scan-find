@@ -6,9 +6,7 @@ export function ProtectedRoute() {
   const location = useLocation();
 
   if (!configured) {
-    return (
-      <Navigate to="/login" replace state={{ from: location.pathname }} />
-    );
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
 
   if (loading) {
@@ -25,9 +23,7 @@ export function ProtectedRoute() {
   }
 
   if (!user) {
-    return (
-      <Navigate to="/login" replace state={{ from: location.pathname }} />
-    );
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
 
   return <Outlet />;

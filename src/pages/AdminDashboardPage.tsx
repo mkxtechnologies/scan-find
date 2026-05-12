@@ -36,10 +36,9 @@ export function AdminDashboardPage() {
         <p className="sv-section-label">Beheer</p>
         <h1 className="mt-1 text-xl font-black text-ink">Admin</h1>
         <p className="mt-2 text-sm text-ink-muted">
-          Ingelogd als <span className="font-bold text-ink">{user?.email}</span>.
-          Alleen het adres{" "}
-          <span className="font-mono text-xs">{SUPER_ADMIN_EMAIL}</span> krijgt
-          dit scherm te zien. Tellingen volgen je Supabase RLS: als je maar je
+          Ingelogd als <span className="font-bold text-ink">{user?.email}</span>. Alleen
+          het adres <span className="font-mono text-xs">{SUPER_ADMIN_EMAIL}</span>{" "}
+          krijgt dit scherm te zien. Tellingen volgen je Supabase RLS: als je maar je
           eigen rijen ziet, zijn dit geen globale totalen.
         </p>
       </section>
@@ -68,9 +67,8 @@ export function AdminDashboardPage() {
       ) : null}
 
       <p className="text-xs leading-relaxed text-ink-muted">
-        Voor globale statistieken en gebruikersbeheer gebruik je het Supabase
-        Dashboard of een Edge Function met service role — nooit de service key
-        in deze webapp.
+        Voor globale statistieken en gebruikersbeheer gebruik je het Supabase Dashboard
+        of een Edge Function met service role — nooit de service key in deze webapp.
       </p>
     </div>
   );

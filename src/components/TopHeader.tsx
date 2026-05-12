@@ -42,7 +42,11 @@ export function TopHeader() {
           <ArrowLeft size={18} />
         </button>
       ) : (
-        <img src="/scan_find_logo.png" alt="Scan & Vind" className="ml-1 h-7 w-7 rounded-md" />
+        <img
+          src="/scan_find_logo.png"
+          alt="Scan & Vind"
+          className="ml-1 h-7 w-7 rounded-md"
+        />
       )}
       <h1 className="ml-1 flex-1 text-[15px] font-extrabold text-ink">
         {titleFor(location.pathname)}

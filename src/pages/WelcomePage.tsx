@@ -47,8 +47,8 @@ export function WelcomePage() {
             </div>
           </div>
           <p className="mt-3 max-w-prose text-sm text-white/85">
-            Organiseer je spullen als een pro. Scan een QR-code op je bak en zie
-            direct wat erin zit, of zoek een item en vind precies waar het ligt.
+            Organiseer je spullen als een pro. Scan een QR-code op je bak en zie direct
+            wat erin zit, of zoek een item en vind precies waar het ligt.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[12px] font-bold text-white backdrop-blur">
@@ -125,13 +125,7 @@ export function WelcomePage() {
   );
 }
 
-function FeatureTile({
-  icon: Icon,
-  label,
-}: {
-  icon: typeof Boxes;
-  label: string;
-}) {
+function FeatureTile({ icon: Icon, label }: { icon: typeof Boxes; label: string }) {
   return (
     <li>
       <div className="sv-card flex items-center gap-3 p-3.5">

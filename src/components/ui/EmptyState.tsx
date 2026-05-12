@@ -7,7 +7,12 @@ interface EmptyStateProps {
   action?: ReactNode;
 }
 
-export function EmptyState({ icon: Icon, title, description, action }: EmptyStateProps) {
+export function EmptyState({
+  icon: Icon,
+  title,
+  description,
+  action,
+}: EmptyStateProps) {
   return (
     <div className="sv-card flex flex-col items-center gap-3 p-6 text-center">
       <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primaryContainer/25 text-brand-primary">

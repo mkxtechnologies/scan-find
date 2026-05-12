@@ -140,7 +140,12 @@ export function TagsPage() {
         </ul>
       )}
 
-      <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Nieuwe tag" fullHeight>
+      <Sheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        title="Nieuwe tag"
+        fullHeight
+      >
         <form onSubmit={onCreate} className="space-y-4 pb-6">
           <div>
             <label className="sv-label" htmlFor="tg-name">

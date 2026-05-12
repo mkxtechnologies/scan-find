@@ -15,7 +15,11 @@ export function IconBadge({
   className,
 }: IconBadgeProps) {
   const dim =
-    size === "sm" ? "w-9 h-9 rounded-md" : size === "lg" ? "w-12 h-12 rounded-xl" : "w-10 h-10 rounded-lg";
+    size === "sm"
+      ? "w-9 h-9 rounded-md"
+      : size === "lg"
+        ? "w-12 h-12 rounded-xl"
+        : "w-10 h-10 rounded-lg";
   const iconSize = size === "sm" ? 18 : size === "lg" ? 22 : 20;
   const toneCls =
     tone === "primary"
@@ -26,7 +30,14 @@ export function IconBadge({
           ? "bg-red-100 text-red-600"
           : "bg-surface-mid text-ink-muted";
   return (
-    <div className={cn("inline-flex shrink-0 items-center justify-center", dim, toneCls, className)}>
+    <div
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center",
+        dim,
+        toneCls,
+        className,
+      )}
+    >
       <Icon width={iconSize} height={iconSize} />
     </div>
   );

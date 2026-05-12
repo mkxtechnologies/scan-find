@@ -80,17 +80,13 @@ export function SearchPage() {
         </div>
       </div>
 
-      {error ? (
-        <p className="text-sm font-semibold text-red-800">{error}</p>
-      ) : null}
+      {error ? <p className="text-sm font-semibold text-red-800">{error}</p> : null}
 
       {q.trim().length > 0 && q.trim().length < 2 ? (
         <p className="text-sm text-ink-muted">Typ minstens 2 tekens om te zoeken.</p>
       ) : null}
 
-      {loading ? (
-        <p className="text-sm text-ink-muted">Zoeken…</p>
-      ) : null}
+      {loading ? <p className="text-sm text-ink-muted">Zoeken…</p> : null}
 
       {!loading && q.trim().length >= 2 && !hasHits ? (
         <EmptyState

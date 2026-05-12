@@ -2,9 +2,7 @@ import { supabase } from "@/lib/supabase";
 import { fail, ok, type DbResult } from "@/lib/dbResult";
 import type { UserRow } from "@/types/database";
 
-export async function getUserRow(
-  userId: string,
-): Promise<DbResult<UserRow | null>> {
+export async function getUserRow(userId: string): Promise<DbResult<UserRow | null>> {
   const { data, error } = await supabase
     .from("users")
     .select("*")

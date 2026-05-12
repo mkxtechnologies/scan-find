@@ -31,10 +31,7 @@ export function LoginPage() {
     }
     setBusy(true);
     try {
-      const { error: authError } = await signInWithPassword(
-        email.trim(),
-        password,
-      );
+      const { error: authError } = await signInWithPassword(email.trim(), password);
       if (authError) {
         setError(formatAuthError(authError));
         return;

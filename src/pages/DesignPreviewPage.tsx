@@ -21,8 +21,11 @@ export function DesignPreviewPage() {
         <p className="sv-section-label">Design preview</p>
         <h1 className="mt-1 text-xl font-black text-ink">UI primitives</h1>
         <p className="text-sm text-ink-muted">
-          Kleurtokens, typografie, knoppen en componenten — zelfde basis als de
-          Flutter <code className="rounded bg-surface-low px-1 font-mono text-xs">theme.dart</code>.
+          Kleurtokens, typografie, knoppen en componenten — zelfde basis als de Flutter{" "}
+          <code className="rounded bg-surface-low px-1 font-mono text-xs">
+            theme.dart
+          </code>
+          .
         </p>
       </header>
 
@@ -51,12 +54,32 @@ export function DesignPreviewPage() {
       <section>
         <p className="sv-section-label mb-2">Brand kleuren</p>
         <div className="grid grid-cols-4 gap-2">
-          <Swatch className="bg-brand-primary text-white" label="Primary" hex="#003073" />
-          <Swatch className="bg-brand-primaryContainer text-white" label="Primary C" hex="#1C4792" />
-          <Swatch className="bg-brand-secondary text-white" label="Secondary" hex="#C68B32" />
-          <Swatch className="bg-brand-secondaryContainer text-brand-onSecondaryContainer" label="Secondary C" hex="#F3D7AA" />
+          <Swatch
+            className="bg-brand-primary text-white"
+            label="Primary"
+            hex="#003073"
+          />
+          <Swatch
+            className="bg-brand-primaryContainer text-white"
+            label="Primary C"
+            hex="#1C4792"
+          />
+          <Swatch
+            className="bg-brand-secondary text-white"
+            label="Secondary"
+            hex="#C68B32"
+          />
+          <Swatch
+            className="bg-brand-secondaryContainer text-brand-onSecondaryContainer"
+            label="Secondary C"
+            hex="#F3D7AA"
+          />
           <Swatch className="bg-surface text-ink" label="Surface" hex="#F7F9FC" />
-          <Swatch className="bg-surface-lowest text-ink ring-1 ring-ink-outlineSoft/55" label="Lowest" hex="#FFFFFF" />
+          <Swatch
+            className="bg-surface-lowest text-ink ring-1 ring-ink-outlineSoft/55"
+            label="Lowest"
+            hex="#FFFFFF"
+          />
           <Swatch className="bg-surface-low text-ink" label="Low" hex="#F2F4F7" />
           <Swatch className="bg-surface-mid text-ink" label="Mid" hex="#ECEEF1" />
         </div>
@@ -70,8 +93,8 @@ export function DesignPreviewPage() {
             <p className="text-xl font-black text-ink">Heading xl · Black</p>
             <p className="text-base font-extrabold text-ink">Body extrabold</p>
             <p className="text-sm text-ink-muted">
-              Body small muted — lange uitleg met regelafstand zoals in de
-              echte schermen, comfortabel leesbaar op mobiel.
+              Body small muted — lange uitleg met regelafstand zoals in de echte
+              schermen, comfortabel leesbaar op mobiel.
             </p>
             <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
               Label · uppercase
@@ -141,7 +164,11 @@ export function DesignPreviewPage() {
           icon={Tag}
           title="Nog geen tags"
           description="Voeg tags toe aan een bak om sneller te vinden."
-          action={<button className="sv-btn-outline mt-3"><Zap size={16} /> Nieuwe tag</button>}
+          action={
+            <button className="sv-btn-outline mt-3">
+              <Zap size={16} /> Nieuwe tag
+            </button>
+          }
         />
       </section>
 
@@ -152,14 +179,22 @@ export function DesignPreviewPage() {
         </button>
       </section>
 
-      <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Voorbeeld sheet">
+      <Sheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        title="Voorbeeld sheet"
+      >
         <p className="text-sm text-ink-muted">
-          Sheets gebruiken we voor: nieuwe item toevoegen, QuickStash, document
-          metadata (upload volgt na Storage-setup) en confirmaties.
+          Sheets gebruiken we voor: nieuwe item toevoegen, QuickStash, document metadata
+          (upload volgt na Storage-setup) en confirmaties.
         </p>
         <div className="mt-4 flex gap-2">
-          <button className="sv-btn-primary flex-1" onClick={() => setSheetOpen(false)}>OK</button>
-          <button className="sv-btn-outline flex-1" onClick={() => setSheetOpen(false)}>Annuleer</button>
+          <button className="sv-btn-primary flex-1" onClick={() => setSheetOpen(false)}>
+            OK
+          </button>
+          <button className="sv-btn-outline flex-1" onClick={() => setSheetOpen(false)}>
+            Annuleer
+          </button>
         </div>
       </Sheet>
     </div>
@@ -176,7 +211,9 @@ function Swatch({
   hex: string;
 }) {
   return (
-    <div className={`rounded-lg p-3 text-[10px] font-extrabold leading-tight shadow-card ${className}`}>
+    <div
+      className={`rounded-lg p-3 text-[10px] font-extrabold leading-tight shadow-card ${className}`}
+    >
       <div className="text-xs">{label}</div>
       <div className="opacity-80">{hex}</div>
     </div>

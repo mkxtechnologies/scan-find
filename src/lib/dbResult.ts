@@ -1,6 +1,4 @@
-export type DbResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; message: string };
+export type DbResult<T> = { ok: true; data: T } | { ok: false; message: string };
 
 export function ok<T>(data: T): DbResult<T> {
   return { ok: true, data };

@@ -121,9 +121,7 @@ export function QuickStashPage() {
         </p>
       ) : null}
 
-      {error ? (
-        <p className="text-sm font-semibold text-red-800">{error}</p>
-      ) : null}
+      {error ? <p className="text-sm font-semibold text-red-800">{error}</p> : null}
 
       {items.length === 0 ? (
         <EmptyState
@@ -134,7 +132,10 @@ export function QuickStashPage() {
       ) : (
         <ul className="space-y-2">
           {items.map((it) => (
-            <li key={it.id} className="sv-card flex items-center justify-between gap-2 px-4 py-3">
+            <li
+              key={it.id}
+              className="sv-card flex items-center justify-between gap-2 px-4 py-3"
+            >
               <div>
                 <p className="font-extrabold text-ink">{it.name}</p>
                 {it.quantity !== 1 ? (

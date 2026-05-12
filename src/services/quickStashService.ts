@@ -24,8 +24,7 @@ export async function ensureQuickStashContainer(
 
   const locs = await listActiveLocations(ownerUserId);
   if (!locs.ok) return locs;
-  const locationId =
-    profile?.default_location_id ?? locs.data[0]?.id ?? null;
+  const locationId = profile?.default_location_id ?? locs.data[0]?.id ?? null;
   if (!locationId) {
     return fail("Maak eerst een actieve locatie aan voor QuickStash.");
   }

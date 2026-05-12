@@ -34,9 +34,7 @@ export function AuthCallbackPage() {
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center px-4">
       <div className="h-9 w-9 animate-spin rounded-full border-2 border-brand-primary border-t-transparent" />
-      <p className="mt-4 text-center text-sm font-semibold text-ink-muted">
-        {message}
-      </p>
+      <p className="mt-4 text-center text-sm font-semibold text-ink-muted">{message}</p>
     </div>
   );
 }

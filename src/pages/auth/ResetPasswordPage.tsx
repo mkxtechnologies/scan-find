@@ -105,10 +105,7 @@ export function ResetPasswordPage() {
         <Link to="/reset-password" className="sv-btn-primary mt-8 inline-flex w-full">
           Nieuwe resetlink
         </Link>
-        <Link
-          to="/login"
-          className="sv-btn-outline mt-3 inline-flex w-full"
-        >
+        <Link to="/login" className="sv-btn-outline mt-3 inline-flex w-full">
           Naar inloggen
         </Link>
       </div>
@@ -174,8 +171,8 @@ export function ResetPasswordPage() {
       <div className="animate-fade-in">
         <h1 className="text-2xl font-black text-ink">E-mail verstuurd</h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-          Als dit adres bij ons bekend is, ontvang je zo een link om je
-          wachtwoord te resetten. Controleer ook je spamfolder.
+          Als dit adres bij ons bekend is, ontvang je zo een link om je wachtwoord te
+          resetten. Controleer ook je spamfolder.
         </p>
         <Link to="/login" className="sv-btn-primary mt-8 inline-flex w-full">
           Terug naar inloggen
@@ -188,8 +185,7 @@ export function ResetPasswordPage() {
     <div className="animate-fade-in">
       <h1 className="text-2xl font-black text-ink">Wachtwoord vergeten</h1>
       <p className="mt-1 text-sm text-ink-muted">
-        Vul je e-mailadres in. Je ontvangt een link om een nieuw wachtwoord te
-        kiezen.
+        Vul je e-mailadres in. Je ontvangt een link om een nieuw wachtwoord te kiezen.
       </p>
       <form onSubmit={onRequestSubmit} className="mt-8 space-y-4">
         {error ? (

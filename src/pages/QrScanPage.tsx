@@ -47,8 +47,8 @@ export function QrScanPage() {
           <div>
             <h1 className="text-[15px] font-extrabold text-ink">QR-code</h1>
             <p className="mt-1 text-sm text-ink-muted">
-              Plak de QR-waarde van je bak om direct te openen. Camerascan volgt
-              in een latere iteratie.
+              Plak de QR-waarde van je bak om direct te openen. Camerascan volgt in een
+              latere iteratie.
             </p>
           </div>
         </div>
@@ -73,9 +73,7 @@ export function QrScanPage() {
         </button>
       </form>
 
-      {error ? (
-        <p className="text-sm font-semibold text-red-800">{error}</p>
-      ) : null}
+      {error ? <p className="text-sm font-semibold text-red-800">{error}</p> : null}
       {notFound ? (
         <p className="text-sm text-ink-muted">
           Geen bak met deze QR-code voor jouw account.

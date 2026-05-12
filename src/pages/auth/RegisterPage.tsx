@@ -50,8 +50,8 @@ export function RegisterPage() {
         <h1 className="text-2xl font-black text-ink">Controleer je inbox</h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-muted">
           We hebben je een e-mail gestuurd naar{" "}
-          <span className="font-bold text-ink">{email}</span>. Klik op de link
-          om je account te bevestigen. Daarna kun je inloggen.
+          <span className="font-bold text-ink">{email}</span>. Klik op de link om je
+          account te bevestigen. Daarna kun je inloggen.
         </p>
         <Link
           to="/login"

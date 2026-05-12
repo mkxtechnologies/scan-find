@@ -136,7 +136,11 @@ export function LocationDetailPage() {
           <Boxes size={16} />
           Nieuwe bak
         </Link>
-        <button type="button" onClick={onDeactivate} className="sv-btn-outline text-red-800">
+        <button
+          type="button"
+          onClick={onDeactivate}
+          className="sv-btn-outline text-red-800"
+        >
           Deactiveren
         </button>
       </div>
@@ -176,7 +180,11 @@ export function LocationDetailPage() {
         )}
       </section>
 
-      <Sheet open={editOpen} onClose={() => setEditOpen(false)} title="Locatie bewerken">
+      <Sheet
+        open={editOpen}
+        onClose={() => setEditOpen(false)}
+        title="Locatie bewerken"
+      >
         <form onSubmit={onSaveEdit} className="space-y-4 pb-4">
           <div>
             <label className="sv-label" htmlFor="el-name">

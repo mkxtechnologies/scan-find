@@ -7,12 +7,7 @@
 
 export type AccountType = "personal" | "business";
 export type PlanId = "free" | "plus" | "pro" | "business";
-export type EntityType =
-  | "location"
-  | "container"
-  | "item"
-  | "document"
-  | "quickstash";
+export type EntityType = "location" | "container" | "item" | "document" | "quickstash";
 
 export interface UserRow {
   id: string;
@@ -154,31 +149,24 @@ export interface Database {
       };
       subscriptions: {
         Row: SubscriptionRow;
-        Insert: Omit<
-          SubscriptionRow,
-          "id" | "created_at" | "updated_at"
-        > & { id?: string };
-        Update: Partial<
-          Omit<SubscriptionRow, "id" | "created_at" | "updated_at">
-        >;
+        Insert: Omit<SubscriptionRow, "id" | "created_at" | "updated_at"> & {
+          id?: string;
+        };
+        Update: Partial<Omit<SubscriptionRow, "id" | "created_at" | "updated_at">>;
       };
       locations: {
         Row: LocationRow;
         Insert: Omit<LocationRow, "id" | "created_at" | "updated_at"> & {
           id?: string;
         };
-        Update: Partial<
-          Omit<LocationRow, "id" | "created_at" | "updated_at">
-        >;
+        Update: Partial<Omit<LocationRow, "id" | "created_at" | "updated_at">>;
       };
       containers: {
         Row: ContainerRow;
         Insert: Omit<ContainerRow, "id" | "created_at" | "updated_at"> & {
           id?: string;
         };
-        Update: Partial<
-          Omit<ContainerRow, "id" | "created_at" | "updated_at">
-        >;
+        Update: Partial<Omit<ContainerRow, "id" | "created_at" | "updated_at">>;
       };
       items: {
         Row: ItemRow;
@@ -192,9 +180,7 @@ export interface Database {
         Insert: Omit<DocumentRow, "id" | "created_at" | "updated_at"> & {
           id?: string;
         };
-        Update: Partial<
-          Omit<DocumentRow, "id" | "created_at" | "updated_at">
-        >;
+        Update: Partial<Omit<DocumentRow, "id" | "created_at" | "updated_at">>;
       };
       tags: {
         Row: TagRow;
@@ -208,9 +194,7 @@ export interface Database {
         Insert: Omit<TagLinkRow, "id" | "created_at" | "updated_at"> & {
           id?: string;
         };
-        Update: Partial<
-          Omit<TagLinkRow, "id" | "created_at" | "updated_at">
-        >;
+        Update: Partial<Omit<TagLinkRow, "id" | "created_at" | "updated_at">>;
       };
     };
     Views: Record<string, never>;

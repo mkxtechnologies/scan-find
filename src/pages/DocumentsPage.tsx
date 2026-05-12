@@ -61,15 +61,15 @@ export function DocumentsPage() {
           <strong>Upload (later): bestanden in de cloud</strong>
         </p>
         <p>
-          In Supabase zit <strong>Storage</strong>: dat is een plek om bestanden
-          (PDF, foto, …) op te slaan, los van je gewone databasetabellen. Een{" "}
+          In Supabase zit <strong>Storage</strong>: dat is een plek om bestanden (PDF,
+          foto, …) op te slaan, los van je gewone databasetabellen. Een{" "}
           <strong>bucket</strong> is daar een soort map met eigen{" "}
           <strong>toegangsregels</strong> (wie mag uploaden, lezen of verwijderen).
         </p>
         <p>
-          Zodra we die bucket en policies voor je project hebben ingericht,
-          komt hier een uploadknop. Tot die tijd kun je wél documenten in de
-          lijst zien die al een bestandslink hebben — zonder nieuwe uploads.
+          Zodra we die bucket en policies voor je project hebben ingericht, komt hier
+          een uploadknop. Tot die tijd kun je wél documenten in de lijst zien die al een
+          bestandslink hebben — zonder nieuwe uploads.
         </p>
       </div>
 
@@ -110,7 +110,9 @@ export function DocumentsPage() {
                     Open bestand
                   </a>
                 ) : (
-                  <p className="mt-2 text-xs text-ink-muted">Nog geen bestand gekoppeld</p>
+                  <p className="mt-2 text-xs text-ink-muted">
+                    Nog geen bestand gekoppeld
+                  </p>
                 )}
               </div>
               <button

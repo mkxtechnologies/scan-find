@@ -61,7 +61,11 @@ export async function uploadDocument(
     .upload(path, file, { upsert: true, contentType: file.type || undefined });
 
   if (upErr) {
-    await supabase.from("documents").delete().eq("id", doc.id).eq("owner_user_id", ownerUserId);
+    await supabase
+      .from("documents")
+      .delete()
+      .eq("id", doc.id)
+      .eq("owner_user_id", ownerUserId);
     return fail(upErr.message);
   }
 

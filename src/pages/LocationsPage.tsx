@@ -5,10 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { PageHeading } from "@/components/PageHeading";
 import { Sheet } from "@/components/ui/Sheet";
 import { EmptyState } from "@/components/ui/EmptyState";
-import {
-  createLocation,
-  listActiveLocations,
-} from "@/services/locationService";
+import { createLocation, listActiveLocations } from "@/services/locationService";
 import type { LocationRow } from "@/types/database";
 
 export function LocationsPage() {
@@ -65,9 +62,7 @@ export function LocationsPage() {
     return (
       <div className="flex flex-1 flex-col items-center justify-center py-16">
         <div className="h-9 w-9 animate-spin rounded-full border-2 border-brand-primary border-t-transparent" />
-        <p className="mt-3 text-sm font-semibold text-ink-muted">
-          Locaties laden…
-        </p>
+        <p className="mt-3 text-sm font-semibold text-ink-muted">Locaties laden…</p>
       </div>
     );
   }

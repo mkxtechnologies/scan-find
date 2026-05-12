@@ -1,11 +1,5 @@
 import { NavLink, useLocation } from "react-router-dom";
-import {
-  Home as HomeIcon,
-  Boxes,
-  ScanLine,
-  Search,
-  User,
-} from "lucide-react";
+import { Home as HomeIcon, Boxes, ScanLine, Search, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -37,11 +31,10 @@ export function BottomNav() {
       <ul className="mx-auto grid max-w-[560px] grid-cols-5 px-2 py-1.5">
         {ITEMS.map((item) => {
           const Icon = item.icon;
-          const active =
-            item.end
-              ? location.pathname === item.to
-              : location.pathname === item.to ||
-                location.pathname.startsWith(`${item.to}/`);
+          const active = item.end
+            ? location.pathname === item.to
+            : location.pathname === item.to ||
+              location.pathname.startsWith(`${item.to}/`);
           return (
             <li key={item.to} className="flex items-center justify-center">
               <NavLink

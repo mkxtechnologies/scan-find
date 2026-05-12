@@ -222,8 +222,7 @@ export function ContainerDetailPage() {
     if (existing) {
       const res = await removeTagLink(user.id, existing.id);
       if (!res.ok) setError(res.message);
-      else
-        setItemLinks((prev) => prev.filter((l) => l.id !== existing.id));
+      else setItemLinks((prev) => prev.filter((l) => l.id !== existing.id));
     } else {
       const addRes = await addTagLink(user.id, tag.id, "item", tagItem.id);
       if (!addRes.ok) setError(addRes.message);

@@ -15,8 +15,16 @@ export function Progress({ value, className, tone = "secondary" }: ProgressProps
         ? "bg-red-500"
         : "bg-brand-secondary";
   return (
-    <div className={cn("h-2 w-full overflow-hidden rounded-full bg-surface-mid", className)}>
-      <div className={cn("h-full rounded-full transition-all", fill)} style={{ width: `${pct}%` }} />
+    <div
+      className={cn(
+        "h-2 w-full overflow-hidden rounded-full bg-surface-mid",
+        className,
+      )}
+    >
+      <div
+        className={cn("h-full rounded-full transition-all", fill)}
+        style={{ width: `${pct}%` }}
+      />
     </div>
   );
 }

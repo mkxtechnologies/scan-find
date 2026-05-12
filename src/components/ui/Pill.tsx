@@ -18,7 +18,5 @@ export function Pill({ tone = "muted", children, className }: PillProps) {
           : tone === "success"
             ? "bg-emerald-100 text-emerald-700 border-emerald-200"
             : "bg-surface-low text-ink-muted border-ink-outlineSoft/55";
-  return (
-    <span className={cn("sv-pill border", toneCls, className)}>{children}</span>
-  );
+  return <span className={cn("sv-pill border", toneCls, className)}>{children}</span>;
 }

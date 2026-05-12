@@ -49,7 +49,12 @@ export function Sheet({ open, onClose, title, children, fullHeight }: SheetProps
             <h2 className="text-[18px] font-extrabold text-ink">{title}</h2>
           </div>
         ) : null}
-        <div className={cn("px-5 pb-2 overflow-y-auto", fullHeight ? "max-h-[80vh]" : "max-h-[68vh]")}>
+        <div
+          className={cn(
+            "px-5 pb-2 overflow-y-auto",
+            fullHeight ? "max-h-[80vh]" : "max-h-[68vh]",
+          )}
+        >
           {children}
         </div>
       </div>

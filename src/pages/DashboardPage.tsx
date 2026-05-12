@@ -53,9 +53,7 @@ export function DashboardPage() {
     <div className="space-y-6 animate-fade-in">
       <section className="sv-card p-5">
         <p className="sv-section-label">Overzicht</p>
-        <h1 className="mt-1 text-xl font-black text-ink">
-          Hoi, {displayName}
-        </h1>
+        <h1 className="mt-1 text-xl font-black text-ink">Hoi, {displayName}</h1>
         <p className="mt-1 text-sm text-ink-muted">
           Hier zie je hoeveel data er aan je account hangt.
         </p>
